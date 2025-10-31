@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Завдання 4 — Перегляд зображень</title>
+<script>
+const images = ["1.jpg", "2.jpg", "3.jpg", "4.jpg"];
+let index = 0;
+
+function showImage() {
+  document.getElementById("viewer").src = images[index];
+}
+
+function nextImg() {
+  index = (index + 1) % images.length;
+  showImage();
+}
+
+function prevImg() {
+  index = (index - 1 + images.length) % images.length;
+  showImage();
+}
+</script>
+</head>
+<body onload="showImage()">
+<h2>Перегляд зображень</h2>
+<img id="viewer" src="" width="300" height="200" style="border:1px solid #000"><br><br>
+<button onclick="prevImg()">Назад</button>
+<button onclick="nextImg()">Вперед</button>
+</body>
+</html>
